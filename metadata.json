@@ -1,0 +1,8 @@
+{
+  "name": "Chủ nhiệm Cô Nhung Cute",
+  "description": "Nền tảng quản lý lớp học chủ nhiệm thông minh, thi đua nề nếp và trợ lý AI sư phạm cho giáo viên Việt Nam",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

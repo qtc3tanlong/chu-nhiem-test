@@ -1,0 +1,96 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128;
+    }
+
+    // ClassInfo Collection (Public Read & Write for synced classroom management)
+    match /classInfo/{docId} {
+      allow read, write: if true;
+    }
+
+    // Public Permissions Collection
+    match /publicPermissions/{docId} {
+      allow read, write: if true;
+    }
+
+    // Themes Collection
+    match /themes/{themeId} {
+      allow read, write: if true;
+    }
+
+    // Students Collection (Public Read & Write for synced classroom management)
+    match /students/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Criteria Collection (Public Read & Write)
+    match /criteria/{criterionId} {
+      allow read, write: if true;
+    }
+
+    // Activities Collection (Public Read & Write for live records)
+    match /activities/{activityId} {
+      allow read, write: if true;
+    }
+
+    // Feedback Collection (Public Read & Write)
+    match /feedback/{feedbackId} {
+      allow read, write: if true;
+    }
+
+    // Officer Permissions (Public Read & Write)
+    match /officerPermissions/{studentId} {
+      allow read, write: if true;
+    }
+
+    // Audit Logs (Public Read & Write)
+    match /auditLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Classes Collection (Multi-Class / School Year archives)
+    match /classes/{classId} {
+      allow read, write: if true;
+    }
+
+    // AI Analyses Collection
+    match /aiAnalyses/{analysisId} {
+      allow read, write: if true;
+    }
+
+    // Month Themes Collection
+    match /monthThemes/{themeId} {
+      allow read, write: if true;
+    }
+
+    // Backups Collection
+    match /backups/{backupId} {
+      allow read, write: if true;
+    }
+
+    match /users/{userId} {
+      allow read, write: if true;
+    }
+
+    match /system/{docId} {
+      allow read, write: if true;
+    }
+
+    match /hotNews/{docId} {
+      allow read, write: if true;
+    }
+
+    match /fundTransactions/{docId} {
+      allow read, write: if true;
+    }
+
+    // Default safety fallback
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

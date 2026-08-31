@@ -1,0 +1,205 @@
+{
+  "entities": {
+    "ClassInfo": {
+      "title": "ClassInfo",
+      "description": "Information about the classroom and homeroom teacher",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "maxLength": 200 },
+        "academicYear": { "type": "string", "maxLength": 50 },
+        "className": { "type": "string", "maxLength": 50 },
+        "grade": { "type": "string", "maxLength": 20 },
+        "homeroomTeacher": { "type": "string", "maxLength": 100 },
+        "teacherEmail": { "type": "string", "maxLength": 100 },
+        "teacherPhone": { "type": "string", "maxLength": 50 },
+        "totalStudents": { "type": "number" },
+        "themeSetting": { "type": "string", "maxLength": 50 },
+        "semester": { "type": "string", "maxLength": 50 },
+        "weeklyTargetPoint": { "type": "number" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["schoolName", "academicYear", "className", "homeroomTeacher"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Student record in the classroom",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentCode": { "type": "string", "maxLength": 50 },
+        "fullName": { "type": "string", "maxLength": 100 },
+        "gender": { "type": "string", "enum": ["Nam", "Nữ"] },
+        "dob": { "type": "string", "maxLength": 50 },
+        "group": { "type": "string", "maxLength": 50 },
+        "position": { "type": "string", "maxLength": 100 },
+        "baseScore": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "note": { "type": "string", "maxLength": 500 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "username": { "type": "string", "maxLength": 100 },
+        "hasAccount": { "type": "boolean" },
+        "role": { "type": "string", "enum": ["TEACHER", "OFFICER", "STUDENT"] }
+      },
+      "required": ["id", "fullName", "group", "position", "baseScore"]
+    },
+    "Criterion": {
+      "title": "Criterion",
+      "description": "Evaluation criterion for student behavior and achievement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 50 },
+        "name": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "maxLength": 100 },
+        "defaultPoints": { "type": "number" },
+        "type": { "type": "string", "enum": ["PRAISE", "VIOLATION"] },
+        "isActive": { "type": "boolean" },
+        "description": { "type": "string", "maxLength": 500 },
+        "isBonus": { "type": "boolean" }
+      },
+      "required": ["id", "name", "category", "defaultPoints", "type", "isActive"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Emulation point record (praise or violation)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "studentCode": { "type": "string", "maxLength": 50 },
+        "group": { "type": "string", "maxLength": 50 },
+        "date": { "type": "string", "maxLength": 50 },
+        "criteriaId": { "type": "string", "maxLength": 128 },
+        "criteriaName": { "type": "string", "maxLength": 200 },
+        "points": { "type": "number" },
+        "type": { "type": "string", "enum": ["PRAISE", "VIOLATION"] },
+        "note": { "type": "string", "maxLength": 500 },
+        "recordedBy": { "type": "string", "maxLength": 100 },
+        "recordedById": { "type": "string", "maxLength": 128 },
+        "recordedByRole": { "type": "string", "enum": ["TEACHER", "OFFICER", "STUDENT"] },
+        "status": { "type": "string", "enum": ["APPROVED", "PENDING", "REJECTED"] },
+        "approvedAt": { "type": "string", "maxLength": 50 },
+        "approvedBy": { "type": "string", "maxLength": 100 },
+        "isStarred": { "type": "boolean" },
+        "semester": { "type": "string", "maxLength": 50 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "studentId", "points", "type", "recordedBy", "status", "createdAt"]
+    },
+    "Feedback": {
+      "title": "Feedback",
+      "description": "Parent or student feedback message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "senderContact": { "type": "string", "maxLength": 100 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "content": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 50 },
+        "status": { "type": "string", "enum": ["NEW", "READ", "REPLIED"] }
+      },
+      "required": ["id", "senderName", "content", "createdAt"]
+    },
+    "OfficerPermission": {
+      "title": "OfficerPermission",
+      "description": "Granular permissions for student officers",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "canRecord": { "type": "boolean" },
+        "scope": { "type": "string", "enum": ["ALL_MEMBERS", "OWN_GROUP_MEMBERS", "SELECTED_GROUPS", "SELECTED_MEMBERS", "NONE"] },
+        "selectedGroups": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 50 }
+        },
+        "selectedMemberIds": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 128 }
+        }
+      },
+      "required": ["studentId", "canRecord", "scope"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "System operation audit record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "userName": { "type": "string", "maxLength": 100 },
+        "userRole": { "type": "string", "maxLength": 50 },
+        "action": { "type": "string", "maxLength": 100 },
+        "target": { "type": "string", "maxLength": 100 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "maxLength": 50 }
+      },
+      "required": ["id", "userName", "action", "createdAt"]
+    },
+    "PublicViewPermissions": {
+      "title": "PublicViewPermissions",
+      "description": "Public visibility toggles for guests and parents",
+      "type": "object",
+      "properties": {
+        "showTopPodium": { "type": "boolean" },
+        "showPraiseBoard": { "type": "boolean" },
+        "showStudentList": { "type": "boolean" },
+        "showPositions": { "type": "boolean" },
+        "showDetailedTimeline": { "type": "boolean" },
+        "showBasicStats": { "type": "boolean" },
+        "showPersonalReminders": { "type": "boolean" }
+      }
+    },
+    "MonthTheme": {
+      "title": "MonthTheme",
+      "description": "Theme and banner settings for a month",
+      "type": "object",
+      "properties": {
+        "month": { "type": "number" },
+        "defaultTitle": { "type": "string", "maxLength": 200 },
+        "defaultMessage": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["month"]
+    }
+  },
+  "firestore": {
+    "/classInfo/main": {
+      "schema": "ClassInfo",
+      "description": "Main class information settings"
+    },
+    "/publicPermissions/main": {
+      "schema": "PublicViewPermissions",
+      "description": "Public visibility toggles"
+    },
+    "/themes/{monthId}": {
+      "schema": "MonthTheme",
+      "description": "Monthly themes and banner settings"
+    },
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Class student profiles"
+    },
+    "/criteria/{criterionId}": {
+      "schema": "Criterion",
+      "description": "Emulation criteria rules and scoring"
+    },
+    "/activities/{activityId}": {
+      "schema": "Activity",
+      "description": "Emulation activities and logs"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "Parent/student feedback submissions"
+    },
+    "/officerPermissions/{studentId}": {
+      "schema": "OfficerPermission",
+      "description": "Officer recording permissions matrix"
+    },
+    "/auditLogs/{logId}": {
+      "schema": "AuditLog",
+      "description": "Audit history records"
+    }
+  }
+}
